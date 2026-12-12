@@ -1,0 +1,27 @@
+{
+  "name": "ai-business-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI BUSINESS OS — Smarter Business. Bigger Growth. All-in-one multi-tenant AI-powered SaaS platform.",
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/web",
+    "apps/mobile"
+  ],
+  "overrides": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "scripts": {
+    "dev:api": "npm --workspace=apps/api run start:dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=packages/shared run build && npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "test:api": "npm --workspace=apps/api run test",
+    "test:e2e": "npm --workspace=apps/web run test:e2e",
+    "typecheck:mobile": "npm --workspace=apps/mobile run typecheck",
+    "db:generate": "npm --workspace=apps/api run db:generate",
+    "db:push": "npm --workspace=apps/api run db:push",
+    "db:seed": "npm --workspace=apps/api run db:seed"
+  }
+}
